@@ -1,4 +1,5 @@
 import { mlLatexToText, parseMLContent, trimText } from './math';
+import './theme';
 
 const htmlInput = document.getElementById('htmlInput');
 const output = document.getElementById('output');
@@ -7,33 +8,6 @@ const copyButton = document.getElementById('copyButton');
 const clearButton = document.getElementById('clearButton');
 const manualMode = document.getElementById('manualMode');
 const manualPanel = document.getElementById('manualPanel');
-const themeButton = document.getElementById('themeButton');
-
-const themePreference = localStorage.getItem('theme');
-const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
-
-function setTheme(theme) {
-  document.documentElement.dataset.theme = theme;
-  const nextTheme = theme === 'dark' ? 'light' : 'dark';
-  themeButton.setAttribute('aria-label', `Switch to ${nextTheme} mode`);
-  themeButton.title = `Switch to ${nextTheme} mode`;
-}
-
-setTheme(themePreference === 'light' || themePreference === 'dark'
-  ? themePreference
-  : systemTheme.matches ? 'dark' : 'light');
-
-systemTheme.addEventListener('change', (event) => {
-  if (!localStorage.getItem('theme')) {
-    setTheme(event.matches ? 'dark' : 'light');
-  }
-});
-
-themeButton.addEventListener('click', () => {
-  const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-  localStorage.setItem('theme', theme);
-  setTheme(theme);
-});
 
 const emptyAutoMessage = '';
 const emptyManualMessage = 'Paste HTML to see the extracted question';
