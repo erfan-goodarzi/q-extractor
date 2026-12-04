@@ -1,4 +1,5 @@
 import { mlLatexToText, parseMLContent, trimText } from './math';
+import './theme';
 
 const htmlInput = document.getElementById('htmlInput');
 const output = document.getElementById('output');
