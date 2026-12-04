@@ -10,6 +10,30 @@
   --accent: #0f9f8f;
   --danger: #b42318;
   --shadow: 0 18px 50px rgba(23, 32, 51, 0.12);
+  --surface-overlay: rgba(255, 255, 255, 0.78);
+  --panel-bg: rgba(255, 255, 255, 0.88);
+  --badge-bg: rgba(255, 255, 255, 0.72);
+  --ready: #08786d;
+  --switch-bg: #dbe4ef;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: #101827;
+  --surface: #243248;
+  --surface-soft: #111c2c;
+  --text: #e8eef7;
+  --muted: #aab9cd;
+  --line: #40516a;
+  --accent: #5de1cf;
+  --danger: #ff9a90;
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.25);
+  --surface-overlay: rgba(31, 44, 63, 0.92);
+  --panel-bg: rgba(31, 44, 63, 0.95);
+  --badge-bg: rgba(31, 44, 63, 0.92);
+  --ready: #69e2d0;
+  --switch-bg: #53647b;
+  color-scheme: dark;
 }
 
 * {
@@ -41,6 +65,30 @@ main {
   margin-bottom: 22px;
 }
 
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.theme-button {
+  display: inline-grid;
+  width: 42px;
+  padding: 0;
+  place-items: center;
+}
+
+.theme-icon {
+  width: 20px;
+  height: 20px;
+  background-color: currentColor;
+  mask: url('./icons/moon.svg') center / contain no-repeat;
+}
+
+:root[data-theme='dark'] .theme-icon {
+  mask-image: url('./icons/sun.svg');
+}
+
 .eyebrow {
   margin: 0 0 8px;
   color: var(--accent);
@@ -61,7 +109,7 @@ h1 {
   padding: 9px 12px;
   border: 1px solid rgba(15, 159, 143, 0.25);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.72);
+  background: var(--badge-bg);
   color: var(--muted);
   font-size: 14px;
   font-weight: 700;
@@ -69,7 +117,7 @@ h1 {
 }
 
 .status.is-ready {
-  color: #08786d;
+  color: var(--ready);
 }
 
 .status.is-error {
@@ -84,9 +132,9 @@ h1 {
   gap: 16px;
   margin-bottom: 18px;
   padding: 12px 14px;
-  border: 1px solid rgba(215, 222, 234, 0.9);
+  border: 1px solid var(--line);
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.78);
+  background: var(--surface-overlay);
   color: var(--muted);
   font-size: 14px;
   font-weight: 800;
@@ -113,7 +161,7 @@ h1 {
   height: 26px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: #dbe4ef;
+  background: var(--switch-bg);
   transition:
     background 120ms ease,
     border-color 120ms ease;
@@ -153,9 +201,9 @@ h1 {
 .panel {
   width: 100%;
   padding: 18px;
-  border: 1px solid rgba(215, 222, 234, 0.9);
+  border: 1px solid var(--line);
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.88);
+  background: var(--panel-bg);
   box-shadow: var(--shadow);
   backdrop-filter: blur(14px);
 }
@@ -264,7 +312,40 @@ button {
     transform 120ms ease,
     opacity 120ms ease,
     box-shadow 120ms ease,
-    background 120ms ease;
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body,
+  .eyebrow,
+  .status,
+  .mode-bar,
+  .switch,
+  .slider,
+  .slider::after,
+  .panel,
+  .panel-header span,
+  textarea,
+  pre,
+  .social a,
+  .social p {
+    transition: background-color 200ms ease, color 200ms ease,
+      border-color 200ms ease, box-shadow 200ms ease;
+  }
+
+  .slider::after {
+    transition: transform 120ms ease, background-color 200ms ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button,
+  .slider,
+  .slider::after {
+    transition: none;
+  }
 }
 
 button:disabled {
@@ -275,12 +356,12 @@ button:disabled {
 
 .secondary {
   border-color: var(--line);
-  background: rgba(255, 255, 255, 0.78);
+  background: var(--surface-overlay);
   color: var(--text);
 }
 
 .secondary:not(:disabled):hover {
-  background: rgb(255, 255, 255);
+  background: var(--surface);
 }
 
 .social-wrapper {
@@ -310,7 +391,7 @@ button:disabled {
   padding: 9px 12px;
   border: 1px solid rgba(15, 159, 143, 0.25);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.72);
+  background: var(--badge-bg);
   color: var(--muted);
   font-size: 14px;
   font-weight: 700;
@@ -369,6 +450,14 @@ button:disabled {
   .status {
     width: fit-content;
     font-size: 12px;
+  }
+
+  .header-controls {
+    justify-content: space-between;
+  }
+
+  .theme-button {
+    width: 42px;
   }
 
   .workspace {
